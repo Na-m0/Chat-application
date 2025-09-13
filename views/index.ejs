@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat Application</title>
+    <link rel="stylesheet" href="/css/modern.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <h1>Chat Application</h1>
+            <div class="auth-buttons">
+                <span class="user"><%= user.name || user.username %></span>
+                <form action="/logout" method="post" style="display: inline;">
+                    <button class="auth-button" type="submit">Sign out</button>
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                </form>
+            </div>
+        </header>
+
+        <div class="messages-area" id="messages">
+            <% messages.forEach(message => { %>
+                <div class="message <%= message.userInfo === (user.name || user.username) ? 'sent' : 'received' %>">
+                    <strong><%= message.userInfo %></strong>
+                    <p><%= message.messageContent %></p>
+                </div>
+            <% }); %>
+        </div>
+
+        <div class="input-area">
+            <input id="messageInput" type="text" class="message-input" placeholder="Tapez votre message ici..." />
+            <button id="sendMessage" class="send-button">Envoyer</button>
+        </div>
+    </div>
+
+    <script src="http://code.jquery.com/jquery-latest.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        $(function(){
+            var username = "<%= user.name || user.username %>";
+            var socket = io.connect();
+            var $messageInput = $('#messageInput');
+            var $messages = $('#messages');
+            var $sendMessage = $('#sendMessage');
+
+            function addMessage(data, isSent) {
+                var messageClass = isSent ? 'message sent' : 'message received';
+                $messages.append(
+                    `<div class="${messageClass}">
+                        <strong>${data.user}</strong>
+                        <p>${data.msg}</p>
+                    </div>`
+                );
+                $messages.scrollTop($messages[0].scrollHeight);
+            }
+
+            $sendMessage.on('click', function(e) {
+                e.preventDefault();
+                var message = $messageInput.val().trim();
+                if (message) {
+                    var data = {message: message, username: username};
+                    socket.emit('send message', data);
+                    $messageInput.val('');
+                }
+            });
+
+            $messageInput.on('keypress', function(e) {
+                if (e.which === 13 && $(this).val().trim()) {
+                    $sendMessage.click();
+                }
+            });
+
+            socket.on('new message', function(data) {
+                addMessage(data, data.user === username);
+            });
+        });
+    </script>
+</body>
+</html>

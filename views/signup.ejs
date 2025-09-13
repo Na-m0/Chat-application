@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscription • Chat Application</title>
+    <link rel="stylesheet" href="/css/modern.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-form">
+        <h1 class="text-center mb-1">Inscription</h1>
+
+        <% if (hasMessages) { %>
+        <div class="alert alert-danger mb-1">
+            <% messages.forEach(function(message) { %>
+            <div><%= message %></div>
+            <% }); %>
+        </div>
+        <% } %>
+
+        <form action="/signup" method="post">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input id="username" name="username" type="text" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" required>
+            </div>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="submit-button" type="submit">S'inscrire</button>
+        </form>
+
+        <hr class="mt-1 mb-1">
+
+        <div class="text-center">
+            <p class="mb-1">Ou s'inscrire avec :</p>
+            <form action="/login/federated/google" method="get">
+                <button class="auth-button" type="submit" style="background: #4285f4; border: none;">
+                    Continuer avec Google
+                </button>
+            </form>
+        </div>
+
+        <div class="text-center mt-1">
+            <p>Déjà un compte ? <a href="/login" style="color: var(--primary-color);">Se connecter</a></p>
+        </div>
+    </div>
+</body>
+</html>

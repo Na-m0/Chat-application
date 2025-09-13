@@ -1,0 +1,47 @@
+{
+  "name": "chat-socketio",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Todo app using Express and Passport for log in with Facebook.",
+  "keywords": [
+    "example",
+    "express",
+    "passport",
+    "sqlite"
+  ],
+  "author": {
+    "name": "Noam"
+  },
+  "license": "Unlicense",
+  "scripts": {
+    "start": "node bin/www"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "body-parser": "^1.20.2",
+    "connect-ensure-login": "^0.1.1",
+    "connect-sqlite3": "^0.9.13",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "csrf": "^3.1.0",
+    "csurf": "^1.11.0",
+    "debug": "~2.6.9",
+    "dotenv": "^8.6.0",
+    "ejs": "^3.1.8",
+    "express": "^4.21.2",
+    "express-flash": "^0.0.2",
+    "express-session": "^1.17.2",
+    "http-errors": "~1.6.3",
+    "mkdirp": "^1.0.4",
+    "mongod": "^2.0.0",
+    "mongodb": "^6.5.0",
+    "mongoose": "^8.2.2",
+    "morgan": "~1.9.1",
+    "passport": "^0.5.3",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-local": "^1.0.0",
+    "pluralize": "^8.0.0",
+    "socket.io": "^4.8.1",
+    "sqlite3": "^5.1.6"
+  }
+}
